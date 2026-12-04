@@ -2,7 +2,8 @@ use std::collections::HashMap;
 use std::error::Error;
 use std::fs::read_to_string;
 
-fn day1() -> Result<(), Box<dyn Error>> {
+
+pub fn day1() -> Result<(), Box<dyn Error>> {
     let nums: Vec<i32> = read_to_string("day1/input.txt")
         .unwrap()
         .lines()
@@ -26,6 +27,31 @@ fn day1() -> Result<(), Box<dyn Error>> {
 
     Ok(())
 }
+
+fn day2_letter_distance() -> HashMap<(char, char), i32> {
+    let letters = "roygbv";
+    let mut map = HashMap::new();
+    for (i1, l1) in letters.char_indices() {
+        for (i2, l2) in letters.char_indices() {
+            let mut distance: i32 = (i2 as i32) - (i1 as i32);
+            if distance <= 0 {
+                distance = distance + letters.len() as i32;
+            }
+            map.insert((l1, l2), distance);
+        }
+    }
+    map
+}
+
+fn day2() -> Result<(), Box<dyn Error>> {
+    let letters: Vec<char> = read_to_string("day2/input.txt").unwrap().trim().chars().collect();
+    // let letters: Vec<char> = "".chars().collect();
+    let distance_map = day2_letter_distance();
+    let distance: i32 = letters.windows(2).map(|x| distance_map.get(&(x[0], x[1])).unwrap()).sum();
+    println!("distance: {distance:}");
+    Ok(())
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
-    return day1();
+    day2()
 }
