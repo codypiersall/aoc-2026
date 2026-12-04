@@ -44,8 +44,9 @@ fn day2_letter_distance() -> HashMap<(char, char), i32> {
 }
 
 fn day2() -> Result<(), Box<dyn Error>> {
-    let letters: Vec<char> = read_to_string("day2/input.txt").unwrap().trim().chars().collect();
-    // let letters: Vec<char> = "".chars().collect();
+    let letters = read_to_string("day2/input.txt").unwrap();
+    let letters = "r".to_owned() + &letters;
+    let letters: Vec<char> = letters.trim().chars().collect();
     let distance_map = day2_letter_distance();
     let distance: i32 = letters.windows(2).map(|x| distance_map.get(&(x[0], x[1])).unwrap()).sum();
     println!("distance: {distance:}");
