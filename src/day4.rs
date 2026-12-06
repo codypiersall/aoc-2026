@@ -1,17 +1,5 @@
 use std::fs::read_to_string;
 
-fn barcode_matches(barcode: &[u8], program: &[u8]) -> bool {
-    for (c1, c2) in std::iter::zip(barcode, program.iter().cycle()) {
-        if *c1 == b'?' {
-            continue;
-        }
-        if c1 != c2 {
-            return false;
-        }
-    }
-    return true;
-}
-
 fn test_program_len(barcode: &[u8], len: usize) -> Option<Vec<u8>> {
     assert!(len > 0);
     assert!(len <= barcode.len());
@@ -47,7 +35,6 @@ fn min_program(barcode: &[u8]) -> Vec<u8> {
 
 pub fn day4() {
     assert!(min_program(b"rgbrgbrgbr") == b"rgb");
-    assert!(barcode_matches(b"?rv", b"vr"));
     assert!(min_program(b"?rv") == b"vr");
     assert!(min_program(b"o??v???y").len() == 5);
     assert!(min_program(b"??bg?v??").len() == 4);
