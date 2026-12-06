@@ -43,4 +43,7 @@ pub fn day4() {
 
     let answer: usize = input.lines().map(|x| min_program(x.as_bytes()).len()).sum();
     println!("Day 4 part 1: {answer}");
+    let whole_input = input.replace("\n", "");
+    let program2 = min_program(whole_input.as_bytes());
+    println!("Day 4 part 2: {}", program2.len());
 }
