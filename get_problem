@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+if [ "$#" -lt 1 ]; then
+    echo >&2 "Don't do that, you have to tell me the day"
+    exit 1
+fi
+
+day="$1"
+url="https://adventofcode.com/2026/day/$day"
+mkdir -p "day$day"
+
+curl "$url" | htmlq main | pandoc -f html -t markdown -o "day$day/problem.md"
