@@ -17,7 +17,7 @@ fn day2_letter_distance() -> HashMap<(char, char), i32> {
 }
 
 pub fn day2() {
-    let letters = read_to_string("day2/input.txt").unwrap();
+    let letters = read_to_string("input/day2.txt").unwrap();
     let letters = "r".to_owned() + letters.trim();
     let letters: Vec<char> = letters.chars().collect();
     let distance_map = day2_letter_distance();

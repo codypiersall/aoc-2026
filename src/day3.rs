@@ -25,7 +25,7 @@ impl UPoint {
     }
 }
 pub fn day3() {
-    let str = read_to_string("day3/input.txt").unwrap();
+    let str = read_to_string("input/day3.txt").unwrap();
     let tree = b'#';
     let lines: Vec<Vec<bool>> = str
         .lines()

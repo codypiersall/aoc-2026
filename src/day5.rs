@@ -151,7 +151,7 @@ fn walk2(
 }
 
 pub fn day5() {
-    let f = read_to_string("day5/input.txt").unwrap();
+    let f = read_to_string("input/day5.txt").unwrap();
     let ops: Vec<Box<dyn Fn(&State) -> State>> =
         f.trim().split(" ").map(|x| parse_cmd(x)).collect();
     let state = State::new();

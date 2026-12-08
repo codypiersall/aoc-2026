@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::fs::read_to_string;
 
 pub fn day1() {
-    let nums: Vec<i32> = read_to_string("day1/input.txt")
+    let nums: Vec<i32> = read_to_string("input/day1.txt")
         .unwrap()
         .lines()
         .map(|x| x.parse::<i32>().unwrap())

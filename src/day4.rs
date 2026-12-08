@@ -39,7 +39,7 @@ pub fn day4() {
     assert!(min_program(b"o??v???y").len() == 5);
     assert!(min_program(b"??bg?v??").len() == 4);
     assert!(min_program(b"??b?????").len() == 1);
-    let input = read_to_string("day4/input.txt").unwrap();
+    let input = read_to_string("input/day4.txt").unwrap();
 
     let answer: usize = input.lines().map(|x| min_program(x.as_bytes()).len()).sum();
     println!("Day 4 part 1: {answer}");

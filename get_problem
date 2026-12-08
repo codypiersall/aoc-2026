@@ -7,6 +7,5 @@ fi
 
 day="$1"
 url="https://adventofcode.com/2026/day/$day"
-mkdir -p "day$day"
 
-curl "$url" | htmlq main | pandoc -f html -t markdown -o "day$day/problem.md"
+curl "$url" | htmlq main | pandoc -f html -t markdown -o "problem/day$day.md"
