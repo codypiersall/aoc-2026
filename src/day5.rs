@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeSet, BTreeMap};
 use std::fs::read_to_string;
 
 /// the state for the wacky microwave for the elves
@@ -126,6 +126,30 @@ fn walk(
     }
 }
 
+// like walk1 but the terminating condition is if the value is > 9999
+fn walk2(
+    state: &State,
+    commands: &[Box<dyn Fn(&State) -> State>],
+    max_val: i32,
+    set: &mut BTreeSet<i32>,
+) {
+    for command in commands {
+        let new = command(state);
+        if new.value > max_val {
+            continue
+        }
+        match set.get(&new.value) {
+            Some(_) => {
+                continue;
+            }
+            None => {
+                set.insert(new.value);
+                walk2(&new, &commands, max_val, set);
+            }
+        }
+    }
+}
+
 pub fn day5() {
     let f = read_to_string("day5/input.txt").unwrap();
     let ops: Vec<Box<dyn Fn(&State) -> State>> =
@@ -136,4 +160,9 @@ pub fn day5() {
     walk(&state, &ops, 3, &mut btree);
     let sum: i32 = btree.keys().sum();
     println!("day 5 part 1: {sum}");
+
+    let mut btree2 = BTreeSet::new();
+    walk2(&state, &ops, 9999, &mut btree2);
+    let sum2: i32 = btree2.iter().sum();
+    println!("day 5 part 2: {sum2}");
 }
