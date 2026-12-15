@@ -1,7 +1,8 @@
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::fs::read_to_string;
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy)]
 struct Xy {
     x: i32,
     y: i32,
@@ -13,25 +14,54 @@ impl Xy {
 }
 
 #[derive(Debug)]
+enum Instruction<'a> {
+    Exact { pos: Xy },
+    Between { a: &'a str, b: &'a str },
+    Relative { offset: Xy, loc: &'a str },
+}
+
+#[derive(Debug)]
 struct Map<'a> {
     instructions: HashMap<&'a str, Instruction<'a>>,
-    known_locations: HashMap<&'a str, Xy>,
+    known_locations: RefCell<HashMap<&'a str, Xy>>,
 }
 
 impl<'a> Map<'a> {
     fn new(instructions: HashMap<&'a str, Instruction<'a>>) -> Self {
         Map {
             instructions: instructions,
-            known_locations: HashMap::new(),
+            known_locations: RefCell::new(HashMap::new()),
         }
     }
-}
-
-#[derive(Debug)]
-enum Instruction<'a> {
-    Exact { pos: Xy },
-    Between { a: &'a str, b: &'a str },
-    Relative { pos: Xy, loc: &'a str },
+    fn coords(&self, loc: &'a str) -> Xy {
+        {
+            let locs = self.known_locations.borrow();
+            if let Some(v) = locs.get(loc) {
+                return *v;
+            }
+        }
+        match self.instructions[loc] {
+            Instruction::Exact { pos } => pos,
+            Instruction::Between { a, b } => {
+                let apos = self.coords(a);
+                let bpos = self.coords(b);
+                let pos = Xy {
+                    x: (apos.x + bpos.x) / 2,
+                    y: (apos.y + bpos.y) / 2,
+                };
+                self.known_locations.borrow_mut().insert(loc, pos);
+                pos
+            }
+            Instruction::Relative { offset, loc } => {
+                let loc_pos = self.coords(loc);
+                self.known_locations.borrow_mut().insert(loc, loc_pos);
+                Xy {
+                    x: loc_pos.x + offset.x,
+                    y: loc_pos.y + offset.y,
+                }
+            }
+        }
+    }
 }
 
 fn xy(s: &str) -> (i32, i32) {
@@ -47,7 +77,6 @@ pub fn day7() {
         .trim()
         .lines()
         .map(|line| {
-            println!("{line}");
             let parts: Vec<&str> = line.split(" ").collect();
             assert!(parts.len() >= 4);
             let name: &str = parts[0];
@@ -67,7 +96,7 @@ pub fn day7() {
                 (
                     name,
                     Instruction::Relative {
-                        pos: Xy::new(x, y),
+                        offset: Xy::new(x, y),
                         loc: parts[4],
                     },
                 )
@@ -77,5 +106,6 @@ pub fn day7() {
         })
         .collect();
     let map = Map::new(instructions);
-    println!("map: {map:?}")
+    let xy = map.coords("SHOVEL");
+    println!("day 7 part 1 = {},{}", xy.x, xy.y)
 }
