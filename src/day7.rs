@@ -18,6 +18,8 @@ enum Instruction<'a> {
     Exact { pos: Xy },
     Between { a: &'a str, b: &'a str },
     Relative { offset: Xy, loc: &'a str },
+    RelativeReversed { offset: Xy, loc: &'a str },
+    Beyond { a: &'a str, b: &'a str },
 }
 
 #[derive(Debug)]
@@ -60,6 +62,21 @@ impl<'a> Map<'a> {
                     y: loc_pos.y + offset.y,
                 }
             }
+            Instruction::RelativeReversed {offset, loc} => {
+                let loc_pos = self.coords(loc);
+                self.known_locations.borrow_mut().insert(loc, loc_pos);
+                Xy {
+                    x: loc_pos.x - offset.x,
+                    y: loc_pos.y - offset.y,
+                }
+            }
+            Instruction::Beyond {a, b} => {
+                let apos = self.coords(a);
+                let bpos = self.coords(b);
+                let pos = Xy {x: 1, y: 1};
+                self.known_locations.borrow_mut().insert(loc, pos);
+                pos
+            }
         }
     }
 }
@@ -73,7 +90,7 @@ fn xy(s: &str) -> (i32, i32) {
 
 pub fn day7() {
     let input = read_to_string("input/day7.txt").unwrap();
-    let instructions: HashMap<&str, Instruction> = input
+    let mut instructions: HashMap<&str, Instruction> = input
         .trim()
         .lines()
         .map(|line| {
@@ -105,7 +122,34 @@ pub fn day7() {
             }
         })
         .collect();
+    let mut extra_instructions: HashMap<&str, Instruction> = HashMap::new();
+    for (name, instr) in instructions.iter() {
+        match instr {
+            Instruction::Exact { pos: _ } => {}
+            Instruction::Relative { offset, loc } => {
+
+                if !instructions.contains_key(loc) {
+                    if *loc == "X" {
+                        println!("here I am!");
+                    }
+                    extra_instructions.insert(loc, Instruction::RelativeReversed{offset: *offset, loc: name});
+                }
+            }
+            Instruction::Between { a, b } => {
+                if !instructions.contains_key(a) {
+                    extra_instructions.insert(a, Instruction::Beyond{a: b, b: name});
+                }
+                if !instructions.contains_key(b) {
+                    extra_instructions.insert(b, Instruction::Beyond{a: a, b: name});
+                }
+            }
+            _ => {panic!("Bad programming")}
+        }
+    }
+    extra_instructions.into_iter().for_each(|(k, v)| {instructions.insert(k, v);});
     let map = Map::new(instructions);
-    let xy = map.coords("SHOVEL");
-    println!("day 7 part 1 = {},{}", xy.x, xy.y)
+    let part1_xy = map.coords("SHOVEL");
+    println!("day 7 part 1 = {},{}", part1_xy.x, part1_xy.y);
+    let part2_xy = map.coords("X");
+    println!("day 7 part 1 = {},{}", part2_xy.x, part2_xy.y);
 }
