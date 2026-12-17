@@ -7,12 +7,12 @@ use std::ops::{Index, IndexMut};
 // implicitly stores connections
 #[derive(Hash, Eq, Debug, PartialEq)]
 struct Node {
-    id: u32,
+    id: i32,
     is_corner: bool,
 }
 
 impl Node {
-    fn new(id: u32, is_corner: bool) -> Node {
+    fn new(id: i32, is_corner: bool) -> Node {
         Node {
             id: id,
             is_corner: is_corner,
@@ -20,7 +20,7 @@ impl Node {
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 struct Arr2D<T> {
     vec: Vec<T>,
     shape: (usize, usize),
@@ -37,11 +37,11 @@ impl<T: Clone+ PartialEq+Copy> Arr2D<T> {
             shape: shape,
         }
     }
-    fn find(&self, value: T) -> Option<(usize, usize)> {
+    fn find(&self, value: T) -> Option<(i32, i32)> {
         for x in 0..self.shape.0 {
             for y in 0..self.shape.1 {
                 if value == self[(x, y)] {
-                    return Some((x, y));
+                    return Some((x as i32, y as i32));
                 }
             }
         }
@@ -55,6 +55,24 @@ impl<T: Clone+ PartialEq+Copy> Arr2D<T> {
             }
         }
         ret
+    }
+    /// flip left, right in place
+    fn fliplr(&mut self) {
+        let nx = self.shape.0;
+        let ny = self.shape.1;
+        for y in 0..ny {
+            for x in 0..(nx / 2) {
+                let i1 = self[(x, y)];
+                let i2 = self[(nx - x - 1, y)];
+                self[(x, y)] = i2;
+                self[(nx- x - 1, y)] = i1;
+            }
+        }
+    }
+    fn rotate(&self) -> Arr2D<T> {
+        let mut newgrid = self.transpose();
+        newgrid.fliplr();
+        newgrid
     }
 }
 
@@ -83,10 +101,10 @@ impl<T: fmt::Display> fmt::Display for Arr2D<T> {
     }
 }
 
-fn layout_grid(nodes: &HashMap<u32, HashSet<u32>>, rings: &Vec<HashSet<Node>>) -> Arr2D<u32> {
-    let shape = (nodes.len() as f32).sqrt().round() as u32;
-    let mut grid = Arr2D::<u32>::empty((shape as _, shape as _), 0);
-    let mut seen: HashSet<u32> = HashSet::new();
+fn layout_grid(nodes: &HashMap<i32, HashSet<i32>>, rings: &Vec<HashSet<Node>>) -> Arr2D<i32> {
+    let shape = (nodes.len() as f32).sqrt().round() as i32;
+    let mut grid = Arr2D::<i32>::empty((shape as _, shape as _), 0);
+    let mut seen: HashSet<i32> = HashSet::new();
     let outermost: &HashSet<Node> = &rings[0];
 
     // arbitrarily decide that the bottom left is the first corner we find
@@ -133,8 +151,8 @@ fn layout_grid(nodes: &HashMap<u32, HashSet<u32>>, rings: &Vec<HashSet<Node>>) -
 }
 
 fn next_segment(
-    unprocessed: &mut HashMap<u32, HashSet<u32>>,
-    processed: &mut HashSet<u32>,
+    unprocessed: &mut HashMap<i32, HashSet<i32>>,
+    processed: &mut HashSet<i32>,
 ) -> HashSet<Node> {
     let mut seg: HashSet<Node> = HashSet::new();
     for (k, v) in unprocessed.iter() {
@@ -180,9 +198,9 @@ fn next_segment(
     seg
 }
 
-fn rings(nodes: &HashMap<u32, HashSet<u32>>) -> Vec<HashSet<Node>> {
+fn rings(nodes: &HashMap<i32, HashSet<i32>>) -> Vec<HashSet<Node>> {
     let mut unprocessed = nodes.clone();
-    let mut processed: HashSet<u32> = HashSet::new();
+    let mut processed: HashSet<i32> = HashSet::new();
     let mut segs: Vec<HashSet<Node>> = Vec::new();
 
     // each step through this loop we get one more segment out
@@ -193,14 +211,37 @@ fn rings(nodes: &HashMap<u32, HashSet<u32>>) -> Vec<HashSet<Node>> {
     segs
 }
 
+fn test_grid(grid: &Arr2D<i32>) -> Option<(i32, i32)> {
+    // id 1 is located at 47, 30
+    // id 2 is located at 29, 59
+    // id 3 is located at 56, 35
+    // where is id 2026?
+    _ = grid;
+
+    let (x1, y1) = grid.find(1).unwrap();
+    let xoff = 47 - x1;
+    let yoff = 30 - y1;
+    assert!((x1+xoff, y1+yoff) == (47, 30));
+    let (x2, y2) = grid.find(2).unwrap();
+    if !(x2 == 29 - xoff && y2 == 59 - yoff) {
+        return None
+    }
+    let (x3, y3) = grid.find(3).unwrap();
+    if !(x3 == 56 - xoff && y3 == 35 - yoff) {
+        return None
+    }
+    let (x2026, y2026) = grid.find(2026).unwrap();
+    Some((x2026 + xoff, y2026 + yoff))
+}
+
 pub fn day6() {
     let s = read_to_string("input/day6.txt").unwrap();
     // map from node to their connections
-    let mut nodes: HashMap<u32, HashSet<u32>> = HashMap::new();
+    let mut nodes: HashMap<i32, HashSet<i32>> = HashMap::new();
     s.trim().lines().for_each(|x| {
         let (k, vs) = x.split_once("-").unwrap();
-        let node: u32 = k.parse().unwrap();
-        let connections: HashSet<u32> = vs.split(",").map(|v| v.parse().unwrap()).collect();
+        let node: i32 = k.parse().unwrap();
+        let connections: HashSet<i32> = vs.split(",").map(|v| v.parse().unwrap()).collect();
         assert!(!connections.contains(&node));
         connections.iter().for_each(|val| match nodes.entry(*val) {
             Entry::Occupied(mut entry) => {
@@ -220,21 +261,25 @@ pub fn day6() {
         }
     });
     let r = rings(&nodes);
-    println!("{:?}", r[r.len() - 1]);
+    assert!(r.len() > 1);
+    let center: &HashSet<Node> = &r.get(r.len() - 1).unwrap();
+    let node = center.iter().next().unwrap();
+    println!("Day 6 part 1: {:}", node.id);
     // part 2
-    // id 1 is located at 47, 30
-    // id 2 is located at 29, 59
-    // id 3 is located at 56, 35
-    // where is id 2026?
     // answer: 41,53
     let grid = layout_grid(&nodes, &r);
-    let (x1, y1) = grid.find(1).unwrap();
-    println!("({x1}, {y1})");
-    let (x2, y2) = grid.find(2).unwrap();
-    println!("({x2}, {y2})");
-    let (x3, y3) = grid.find(3).unwrap();
-    println!("({x3}, {y3})");
-    let (x2026, y2026) = grid.find(2026).unwrap();
-    println!("({x2026}, {y2026})");
-    println!("{}, {}", grid[(0, 0)], grid[(1, 0)]);
+
+    // there are 8 possible solutions to this problem
+    let mut grid_for_testing = grid.clone();
+    for i in 0..8 {
+        if let Some(solution) = test_grid(&grid_for_testing) {
+            println!("Day 6 part 2: {solution:?}" );
+            return
+        }
+        grid_for_testing = grid_for_testing.rotate();
+        if i == 3 {
+            grid_for_testing = grid_for_testing.transpose();
+        }
+    }
+    panic!("We goofed up and didn't solve the grid!");
 }
