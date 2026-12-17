@@ -84,8 +84,59 @@ Figure out the fewest number of instructions required to reprint each
 barcode in the list. *What is the total number of required
 instructions?*
 
-To play, please identify yourself via one of these services:
+Your puzzle answer was `7964`.
 
-[\[GitHub\]](/auth/github) [\[Google\]](/auth/google)
-[\[Twitter\]](/auth/twitter) [\[Reddit\]](/auth/reddit) [- [\[How Does
-Auth Work?\]](/2026/about#faq_auth)]{.quiet}
+## \-\-- Part Two \-\-- {#part2}
+
+You give the Elves the barcode printer instructions, but there seems to
+have been a miscommunication. That document they gave you wasn\'t a list
+of barcodes - it was *one barcode*. They aren\'t sure how all the random
+newlines got in there.
+
+Start by removing all of the newlines in your document; this will leave
+you with the actual, very long barcode that needs reprinting. For
+example, suppose you were originally given this document:
+
+    rro??
+    ?g
+    ?g???
+    ??r?????
+    ??g?
+    ??
+    yy?v?o
+    ???v
+    b?g??
+    ?y??v?or
+    ????r?o
+    ??
+    ?????
+    ?r??v?r
+
+Removing the extra whitespace leaves you with this long barcode:
+
+    rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r
+
+You still need to find the shortest sequence of instructions which
+causes the printer to eventually produce the barcode. In this example,
+this requires a minimum of *`16`* instructions, such as
+`rrovbrgogryybvro`.
+
+*What is the fewest number of instructions required to reprint the
+single giant barcode?*
+
+Your puzzle answer was `1579`.
+
+Both parts of this puzzle are complete! They provide two gold stars:
+\*\*
+
+At this point, you should [return to your Advent calendar](/2026) and
+try another puzzle.
+
+If you still want to see it, you can [get your puzzle
+input](4/input){target="_blank"}.
+
+You can also [\[Share[on
+[Bluesky](https://bsky.app/intent/compose?text=I%27ve+completed+%22Perilous+Pier%22+%2D+Day+4+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F4){target="_blank"}
+[Twitter](https://twitter.com/intent/tweet?text=I%27ve+completed+%22Perilous+Pier%22+%2D+Day+4+%2D+Advent+of+Code+2026&url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F4&related=ericwastl&hashtags=AdventOfCode){target="_blank"}
+[Mastodon](javascript:void(0);){onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=I%27ve+completed+%22Perilous+Pier%22+%2D+Day+4+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F4';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}"
+target="_blank"}]{.share-content}\]]{.share} this puzzle.

@@ -65,8 +65,73 @@ Here are a few more examples:
 However, the robot\'s actual program is much longer. *Starting at a red
 waypoint, what distance would the program cause the robot to travel?*
 
-To play, please identify yourself via one of these services:
+Your puzzle answer was `3568`.
 
-[\[GitHub\]](/auth/github) [\[Google\]](/auth/google)
-[\[Twitter\]](/auth/twitter) [\[Reddit\]](/auth/reddit) [- [\[How Does
-Auth Work?\]](/2026/about#faq_auth)]{.quiet}
+## \-\-- Part Two \-\-- {#part2}
+
+Unfortunately, you\'ve confirmed the Elves\' suspicions: this program
+simply *won\'t take the robot far enough*.
+
+The Elves would just give the robot a longer program, but some of the
+keys on their keyboard are broken, so they can\'t type the letters they
+need. The only thing they can do is *rearrange the colors in the
+existing program*.
+
+However, they do know a trick for making the robot travel long
+distances. Whenever the robot is about to move, it should always get the
+instruction that would *cause it to move the furthest*. So, if the robot
+is at an *orange* waypoint, it would be best if the robot\'s next
+instruction were `o` (for distance 6); if there aren\'t any `o`
+instructions left, the next-best instruction would be `r` (for distance
+5), and so on.
+
+So, your job is to rearrange the colors in the robot\'s program so that
+each color causes the robot to move as far as possible. For example,
+suppose the robot had an initial program of `rybryb`:
+
+- The robot starts at a *red* waypoint.
+- The first instruction in the rearranged program could be `r` (distance
+  6), `y` (distance 2), or `b` (distance 4), so the first instruction
+  should be `r`.
+- The next instruction could again be `r` (distance 6), `y` (distance
+  2), or `b` (distance 4), so the next instruction should be `r`.
+- Next, there are no more `r` instructions left to use; the options are
+  `y` (distance 2) or `b` (distance 4). So, the next instruction should
+  be `b`.
+- Now, the options are `b` (distance 6) or `y` (distance 4), so the next
+  instruction should again be `b`.
+- Finally, the only instructions left are all `y`, so the last two
+  instructions will both be `y` (distance 4, then distance 6).
+
+So, the program `rybryb` could be rearranged into `rrbbyy`, giving a
+total distance of *`32`*.
+
+Here are a few more examples:
+
+- The program `vrvbvg` could be rearranged into `rvvvbg`, a total
+  distance of *`33`*.
+- The program `groovyyoyo` could be rearranged for a total distance of
+  *`55`*.
+- The program `roygbvroygbvroygbv` could be rearranged for a total
+  distance of *`103`*.
+
+Use the Elves\' trick to rearrange the instructions in the program.
+Starting at a red waypoint, *what distance would the rearranged program
+cause the robot to travel?*
+
+Your puzzle answer was `5845`.
+
+Both parts of this puzzle are complete! They provide two gold stars:
+\*\*
+
+At this point, you should [return to your Advent calendar](/2026) and
+try another puzzle.
+
+If you still want to see it, you can [get your puzzle
+input](2/input){target="_blank"}.
+
+You can also [\[Share[on
+[Bluesky](https://bsky.app/intent/compose?text=I%27ve+completed+%22Fulminating+Farmland%22+%2D+Day+2+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F2){target="_blank"}
+[Twitter](https://twitter.com/intent/tweet?text=I%27ve+completed+%22Fulminating+Farmland%22+%2D+Day+2+%2D+Advent+of+Code+2026&url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F2&related=ericwastl&hashtags=AdventOfCode){target="_blank"}
+[Mastodon](javascript:void(0);){onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=I%27ve+completed+%22Fulminating+Farmland%22+%2D+Day+2+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F2';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}"
+target="_blank"}]{.share-content}\]]{.share} this puzzle.

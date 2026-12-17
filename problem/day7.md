@@ -57,8 +57,34 @@ As he hands you the document from the inside of his hat, the Elf warns
 you to be careful; there are a lot of extra unrelated instructions in
 there for non-shovel things. *What are the coordinates of the `SHOVEL`?*
 
-To play, please identify yourself via one of these services:
+Your puzzle answer was `14478,11722`.
 
-[\[GitHub\]](/auth/github) [\[Google\]](/auth/google)
-[\[Twitter\]](/auth/twitter) [\[Reddit\]](/auth/reddit) [- [\[How Does
-Auth Work?\]](/2026/about#faq_auth)]{.quiet}
+The first half of this puzzle is complete! It provides one gold star: \*
+
+## \-\-- Part Two \-\-- {#part2}
+
+The Elves excitedly locate the shovel under a pile of excellent
+[metamorphic
+rocks](https://en.wikipedia.org/wiki/Metamorphic_rock){target="_blank"}!
+Unfortunately, there\'s another problem.
+
+As an even further layer of security, the Elves *also* don\'t actually
+know [where]{title="However, the Elves *do* know its momentum!"} the
+barrel of quantum uncertainty was buried.
+
+Fortunately, the Elf who gave you the instructions remembers one
+important detail: they buried it under a giant `X`.
+
+Check your location instructions again. *What are the coordinates of the
+`X`?*
+
+Answer:
+
+Although it hasn\'t changed, you can still [get your puzzle
+input](7/input){target="_blank"}.
+
+You can also [\[Share[on
+[Bluesky](https://bsky.app/intent/compose?text=I%27ve+completed+Part+One+of+%22Lava+Flows%22+%2D+Day+7+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F7){target="_blank"}
+[Twitter](https://twitter.com/intent/tweet?text=I%27ve+completed+Part+One+of+%22Lava+Flows%22+%2D+Day+7+%2D+Advent+of+Code+2026&url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F7&related=ericwastl&hashtags=AdventOfCode){target="_blank"}
+[Mastodon](javascript:void(0);){onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=I%27ve+completed+Part+One+of+%22Lava+Flows%22+%2D+Day+7+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F7';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}"
+target="_blank"}]{.share-content}\]]{.share} this puzzle.

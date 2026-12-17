@@ -95,8 +95,98 @@ This map contains *`30`* squares:
 Analyze your map of all the trees in the area. *How many squares does
 the map contain?*
 
-To play, please identify yourself via one of these services:
+Your puzzle answer was `359`.
 
-[\[GitHub\]](/auth/github) [\[Google\]](/auth/google)
-[\[Twitter\]](/auth/twitter) [\[Reddit\]](/auth/reddit) [- [\[How Does
-Auth Work?\]](/2026/about#faq_auth)]{.quiet}
+## \-\-- Part Two \-\-- {#part2}
+
+As you\'re finishing your analysis, one of the Elves points out that the
+local afforestation protocols don\'t actually require that the trees be
+planted in a grid-aligned way. The resulting squares might be *rotated*!
+
+Your job is once again to count squares, but now, you\'ll need to
+include squares at any rotation. For example, these maps each contain
+one square:
+
+    #...#
+    .....
+    .....
+    .....
+    #...#
+
+    .#...
+    ....#
+    .....
+    #....
+    ...#.
+
+    ..#..
+    .....
+    #...#
+    .....
+    ..#..
+
+    ....#..
+    .......
+    #......
+    .......
+    ......#
+    .......
+    ..#....
+
+These maps each contain *`6`* squares (four small squares, a
+[medium]{title="What do you call a psychic Dwarf who has escaped from prison? A small medium at large!"}
+square, and a large square):
+
+    #..#..#
+    .......
+    .......
+    #..#..#
+    .......
+    .......
+    #..#..#
+
+    ..#....
+    ....#..
+    .#....#
+    ...#...
+    #....#.
+    ..#....
+    ....#..
+
+This map contains *`5`* squares:
+
+    #.###
+    .##.#
+    ##.##
+    .#.#.
+    .##.#
+
+This map contains *`196`* squares:
+
+    #######
+    #######
+    #######
+    #######
+    #######
+    #######
+    #######
+
+Analyze your map again. Allowing for rotated squares, *how many squares
+does the map contain?*
+
+Your puzzle answer was `1945`.
+
+Both parts of this puzzle are complete! They provide two gold stars:
+\*\*
+
+At this point, you should [return to your Advent calendar](/2026) and
+try another puzzle.
+
+If you still want to see it, you can [get your puzzle
+input](3/input){target="_blank"}.
+
+You can also [\[Share[on
+[Bluesky](https://bsky.app/intent/compose?text=I%27ve+completed+%22Foggy+Forest%22+%2D+Day+3+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F3){target="_blank"}
+[Twitter](https://twitter.com/intent/tweet?text=I%27ve+completed+%22Foggy+Forest%22+%2D+Day+3+%2D+Advent+of+Code+2026&url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F3&related=ericwastl&hashtags=AdventOfCode){target="_blank"}
+[Mastodon](javascript:void(0);){onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=I%27ve+completed+%22Foggy+Forest%22+%2D+Day+3+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F3';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}"
+target="_blank"}]{.share-content}\]]{.share} this puzzle.

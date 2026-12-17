@@ -1,9 +1,9 @@
 ## \-\-- Day 5: Rhythmic Factory \-\--
 
-You exit the mountain pass and turn the corner to arrive at some kind of
-large manufacturing facility. Although the facility produces a vast
-assortment of useful components, what you\'re here for today is multiple
-large tanks of [*magic smoke*]{title="    o
+You leave the mountains of shipping containers and turn the corner to
+arrive at some kind of large manufacturing facility. Although the
+facility produces a vast assortment of useful components, what you\'re
+here for today is multiple large tanks of [*magic smoke*]{title="    o
         o
 ooo"}.
 
@@ -99,8 +99,45 @@ once) is *`4268`*.
 Considering just the buttons on the Elves\' fancy microwave, *what is
 the sum of every number reachable in at most three button presses?*
 
-To play, please identify yourself via one of these services:
+Your puzzle answer was `17893`.
 
-[\[GitHub\]](/auth/github) [\[Google\]](/auth/google)
-[\[Twitter\]](/auth/twitter) [\[Reddit\]](/auth/reddit) [- [\[How Does
-Auth Work?\]](/2026/about#faq_auth)]{.quiet}
+## \-\-- Part Two \-\-- {#part2}
+
+Sometimes, when their code is
+[compiling](https://xkcd.com/303/){target="_blank"}, the Elves have time
+for *more* than three button presses. They\'d like to know *every*
+number they can make using the buttons on the fancy microwave.
+
+Of course, even fancy microwaves have limits, regardless of what the
+fancy salespeople want you to believe. In this case, the fancy
+microwave\'s screen can only display *at most four digits*. As a safety
+feature, if a button would cause the value displayed by the screen to
+exceed four digits, that button instead *does nothing*.
+
+So, if the displayed value were `4096`, pushing `[*2]` would change the
+value to `8192`. However, pushing `[*2]` while the screen shows `8192`
+would have no effect, leaving the displayed value as `8192`.
+
+Consider the above example again. Starting from `0`, you could obtain
+many different numbers with *any number of button presses*. The sum of
+every distinct number you could obtain is *`35332647`*.
+
+*What is the sum of every number reachable in any number of button
+presses?*
+
+Your puzzle answer was `45651060`.
+
+Both parts of this puzzle are complete! They provide two gold stars:
+\*\*
+
+At this point, you should [return to your Advent calendar](/2026) and
+try another puzzle.
+
+If you still want to see it, you can [get your puzzle
+input](5/input){target="_blank"}.
+
+You can also [\[Share[on
+[Bluesky](https://bsky.app/intent/compose?text=I%27ve+completed+%22Rhythmic+Factory%22+%2D+Day+5+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F5){target="_blank"}
+[Twitter](https://twitter.com/intent/tweet?text=I%27ve+completed+%22Rhythmic+Factory%22+%2D+Day+5+%2D+Advent+of+Code+2026&url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F5&related=ericwastl&hashtags=AdventOfCode){target="_blank"}
+[Mastodon](javascript:void(0);){onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=I%27ve+completed+%22Rhythmic+Factory%22+%2D+Day+5+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F5';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}"
+target="_blank"}]{.share-content}\]]{.share} this puzzle.

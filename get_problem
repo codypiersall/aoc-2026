@@ -8,4 +8,4 @@ fi
 day="$1"
 url="https://adventofcode.com/2026/day/$day"
 
-curl "$url" | htmlq main | pandoc -f html -t markdown -o "problem/day$day.md"
+curl "$url" -H "Cookie: session=$(cat cookie)" | htmlq main | pandoc -f html -t markdown -o "problem/day$day.md"

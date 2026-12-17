@@ -77,8 +77,41 @@ Surely, these are the IDs for the gizmos, contraptions, and apparatuses!
 Analyze your list of IDs. *What do you get if you multiply together the
 three IDs which appear most often?*
 
-To play, please identify yourself via one of these services:
+Your puzzle answer was `36376469`.
 
-[\[GitHub\]](/auth/github) [\[Google\]](/auth/google)
-[\[Twitter\]](/auth/twitter) [\[Reddit\]](/auth/reddit) [- [\[How Does
-Auth Work?\]](/2026/about#faq_auth)]{.quiet}
+## \-\-- Part Two \-\-- {#part2}
+
+That worked perfectly! The Elves quickly locate all the contraptions,
+apparatuses, and gizmos they need.
+
+While they\'re loaded onto the train, you go to help the Elves looking
+for the remaining three types of things they need: *thingamabobs,
+thingamajigs, and screws*. One of the Elves vaguely recalls her
+grandfather complaining about how he had to walk [all the way across the
+shed]{title="Uphill! Both ways! It's a magic shed."} every time he
+needed a thingamajig, thingamabob, *or* a screw, since there were always
+so few containers of each.
+
+This time, you\'ll need to identify the *three least common* IDs in the
+list. In the example list above, the three least common IDs are *`45`*,
+*`78`*, and *`55`*; these multiply together to produce *`193050`*.
+
+Analyze your list of IDs again. *What do you get if you multiply
+together the three IDs which appear least often?*
+
+Your puzzle answer was `284762202`.
+
+Both parts of this puzzle are complete! They provide two gold stars:
+\*\*
+
+At this point, you should [return to your Advent calendar](/2026) and
+try another puzzle.
+
+If you still want to see it, you can [get your puzzle
+input](1/input){target="_blank"}.
+
+You can also [\[Share[on
+[Bluesky](https://bsky.app/intent/compose?text=I%27ve+completed+%22Dusty+Shed%22+%2D+Day+1+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F1){target="_blank"}
+[Twitter](https://twitter.com/intent/tweet?text=I%27ve+completed+%22Dusty+Shed%22+%2D+Day+1+%2D+Advent+of+Code+2026&url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F1&related=ericwastl&hashtags=AdventOfCode){target="_blank"}
+[Mastodon](javascript:void(0);){onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=I%27ve+completed+%22Dusty+Shed%22+%2D+Day+1+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F1';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}"
+target="_blank"}]{.share-content}\]]{.share} this puzzle.
