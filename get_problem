@@ -9,3 +9,5 @@ day="$1"
 url="https://adventofcode.com/2026/day/$day"
 
 curl "$url" -H "Cookie: session=$(cat cookie)" | htmlq main | pandoc -f html -t markdown -o "problem/day$day.md"
+
+curl "$url/input" -H "Cookie: session=$(cat cookie)" > "input/day$1.txt"
