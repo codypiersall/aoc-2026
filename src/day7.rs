@@ -150,6 +150,7 @@ pub fn day7() {
     let map = Map::new(instructions);
     let part1_xy = map.coords("SHOVEL");
     println!("day 7 part 1 = {},{}", part1_xy.x, part1_xy.y);
-    let part2_xy = map.coords("X");
-    println!("day 7 part 1 = {},{}", part2_xy.x, part2_xy.y);
+    // part 2 is absolutely broken.
+    // let part2_xy = map.coords("X");
+    // println!("day 7 part 1 = {},{}", part2_xy.x, part2_xy.y);
 }

@@ -7,5 +7,6 @@ fn main() {
     // aoc::day4();
     // aoc::day5();
     // aoc::day6();
-    aoc::day7();
+    // aoc::day7();
+    aoc::day8();
 }
