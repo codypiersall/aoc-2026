@@ -73,6 +73,9 @@ impl<'a> Map<'a> {
             Instruction::Beyond {a, b} => {
                 let apos = self.coords(a);
                 let bpos = self.coords(b);
+                // TODO beyond
+                let _ = apos;
+                let _ = bpos;
                 let pos = Xy {x: 1, y: 1};
                 self.known_locations.borrow_mut().insert(loc, pos);
                 pos
