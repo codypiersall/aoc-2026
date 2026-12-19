@@ -3,7 +3,7 @@ use clap::Parser;
 
 #[derive(Parser, Debug)]
 struct Args {
-    #[arg(default_value_t = 9)]
+    #[arg(default_value_t = 0)]
     day: usize,
 }
 
